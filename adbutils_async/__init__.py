@@ -50,7 +50,7 @@ class AdbClient(_BaseClient):
             yield AdbDevice(self, serial=info.serial)
 
     async def device_list(self) -> typing.List[AdbDevice]:
-        return list(await self.iter_device())
+        return [dev async for dev in self.iter_device()]
 
     async def device(self, serial: str = None, transport_id: int = None) -> AdbDevice:
         if serial:
